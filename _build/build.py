@@ -97,83 +97,88 @@ def page(variant):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d4650">
-<link rel="preload" href="{pre}assets/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{pre}assets/fonts/lora-600-italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{{font-family:Marcellus;src:url({pre}assets/fonts/marcellus.woff2) format("woff2");font-display:swap}}
-@font-face{{font-family:Jost;font-weight:400;src:url({pre}assets/fonts/jost-400.woff2) format("woff2");font-display:swap}}
-@font-face{{font-family:Jost;font-weight:500;src:url({pre}assets/fonts/jost-500.woff2) format("woff2");font-display:swap}}
+@font-face{{font-family:Lora;font-weight:400;font-style:normal;src:url({pre}assets/fonts/lora-400-normal.woff2) format("woff2");font-display:swap}}
+@font-face{{font-family:Lora;font-weight:500;font-style:normal;src:url({pre}assets/fonts/lora-500-normal.woff2) format("woff2");font-display:swap}}
+@font-face{{font-family:Lora;font-weight:500;font-style:italic;src:url({pre}assets/fonts/lora-500-italic.woff2) format("woff2");font-display:swap}}
+@font-face{{font-family:Lora;font-weight:600;font-style:italic;src:url({pre}assets/fonts/lora-600-italic.woff2) format("woff2");font-display:swap}}
 @font-face{{font-family:AmiriB;src:url({pre}assets/fonts/amiri-bismillah.woff2) format("woff2");font-display:swap}}
 *{{box-sizing:border-box}}
 html{{-webkit-text-size-adjust:100%}}
-body{{margin:0;background:#fbfaf7;color:#14262a;font:18px/1.6 Jost,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}}
-h1,h2,h3{{font-family:Marcellus,Georgia,"Times New Roman",serif;font-weight:400;line-height:1.1;margin:0}}
-h2{{font-size:34px}}
-.band{{padding:56px 20px}}
+body{{margin:0;background:#fbfaf7;color:#14262a;font:20px/1.65 Lora,Georgia,serif;overflow-x:hidden}}
+h1,h2,h3{{font-family:Lora,Georgia,serif;font-style:italic;font-weight:600;line-height:1.15;margin:0}}
+h2{{font-size:36px;color:#0d4650}}
+.band{{padding:60px 22px}}
 .wrap{{max-width:1000px;margin:0 auto}}
-.btn{{display:inline-block;min-height:48px;padding:12px 20px;border-radius:999px;font:500 17px Jost,Arial,sans-serif;text-decoration:none;border:2px solid #0d4650;color:#0d4650;background:#fff;cursor:pointer;text-align:center;line-height:1.3}}
+.btn{{display:inline-block;min-height:48px;padding:12px 20px;border-radius:999px;font:500 19px Lora,Georgia,serif;text-decoration:none;border:2px solid #0d4650;color:#0d4650;background:#fff;cursor:pointer;text-align:center;line-height:1.3}}
 .btn:focus,input:focus,select:focus,textarea:focus{{outline:3px solid #e3a72f;outline-offset:2px}}
-.hero{{background:#0d4650;background:radial-gradient(120% 80% at 50% 0%,#145a66 0%,#0d4650 45%,#0a3940 100%);color:#f4f1ea;text-align:center;padding:36px 18px 56px}}
-.bism{{font-family:AmiriB,"Traditional Arabic","Arabic Typesetting",serif;font-size:32px;line-height:1.4;color:#e3a72f}}
-.bism-en{{font-size:15px;opacity:.85;margin:2px 0 18px}}
+.hero{{position:relative;overflow:hidden;background:#0d4650;background:radial-gradient(120% 80% at 50% 0%,#145a66 0%,#0d4650 45%,#0a3940 100%);color:#f4f1ea;text-align:center;padding:36px 18px 56px}}
+.bism{{font-family:AmiriB,"Traditional Arabic","Arabic Typesetting",serif;font-size:34px;line-height:1.4;color:#e3a72f}}
+.bism-en{{font-size:17px;opacity:.9;margin:2px 0 18px}}
 .arch{{width:300px;max-width:76%;height:auto;display:block;margin:0 auto}}
 .moon{{animation:rise 2.4s ease-out both}}
 @keyframes rise{{from{{transform:translateY(40px);opacity:0}}to{{transform:none;opacity:1}}}}
 @media (prefers-reduced-motion:reduce){{.moon{{animation:none}}}}
-.names{{font-size:44px;margin-top:22px}}
-.amp{{display:block;font-size:26px;color:#e3a72f;margin:6px 0}}
-.dates{{margin:16px 0 0;font-size:18px}}
+.names{{font-size:46px;line-height:1.12;margin-top:24px}}
+.amp{{display:block;font-size:32px;color:#e3a72f;margin:6px 0}}
+.dates{{margin:18px 0 0;font-size:20px;line-height:1.6}}
 .dates b{{font-weight:500;color:#f2b843}}
 .inv{{text-align:center}}
-.inv p{{max-width:620px;margin:0 auto;font-size:19px;color:#3f5357}}
-.who{{font-family:Marcellus,Georgia,serif;color:#14262a!important;font-size:23px!important}}
+.inv p{{max-width:640px;margin:0 auto 6px;font-size:21px;color:#3f5357}}
+.who{{font-family:Lora,Georgia,serif;font-style:italic;font-weight:600;color:#14262a!important;font-size:27px!important;line-height:1.3}}
+.couple{{font-family:Lora,Georgia,serif;font-style:italic;font-weight:600;color:#0d4650!important;font-size:36px!important;line-height:1.2;margin:4px auto 4px!important}}
 .sep{{width:56px;height:1px;background:#e3a72f;margin:22px auto;border:0}}
 .cd{{background:#0d4650;color:#f4f1ea;text-align:center}}
-.cd-label{{font-size:18px;margin:0 0 16px}}
+.cd-label{{font-size:21px;margin:0 0 16px}}
 .cd-row{{display:flex;justify-content:center;flex-wrap:wrap}}
 .cd-row div{{min-width:62px;margin:0 6px}}
-.cd-row b{{display:block;font:400 46px/1 Marcellus,Georgia,serif}}
-.cd-row span{{font-size:15px;opacity:.8}}
+.cd-row b{{display:block;font:500 46px/1 Lora,Georgia,serif}}
+.cd-row span{{font-size:16px;opacity:.85}}
 .ev-grid{{display:flex;flex-wrap:wrap;justify-content:center;margin:24px -12px 0}}
 .ev{{background:#fff;border:1px solid #dfe4e2;border-radius:18px;overflow:hidden;margin:12px;flex:1 1 380px;max-width:480px}}
 .ev-top{{padding:20px 22px;color:#fff;display:flex;align-items:center}}
-.ev-top .day{{font:400 62px/1 Marcellus,Georgia,serif;margin-right:18px}}
-.ev-top h3{{font-size:30px}}
-.ev-top small{{display:block;font-size:16px;margin-top:4px}}
+.ev-top .day{{font:italic 600 62px/1 Lora,Georgia,serif;margin-right:18px}}
+.ev-top h3{{font-size:34px}}
+.ev-top small{{display:block;font-size:18px;margin-top:4px}}
 .ev-body{{padding:20px 22px 24px}}
 .ev-body p{{margin:0 0 12px}}
-.lbl{{display:inline-block;width:64px;color:#4d6064;font-size:16px;vertical-align:top}}
-.ev-body b{{font-weight:500}}
-.host{{font-size:16px;color:#4d6064}}
+.lbl{{display:block;color:#4d6064;font-size:17px;margin-bottom:2px}}
+.ev-body b{{font-weight:500;font-size:21px}}
+.host{{font-size:17px;color:#4d6064}}
 .acts .btn{{margin:6px 8px 0 0}}
 .note{{background:#eef4f3}}
 .note .wrap{{max-width:680px}}
-.note p{{font-size:19px;margin:0 0 16px}}
-.sig{{font-family:Marcellus,Georgia,serif;font-size:21px;margin-top:22px}}
-.sig span{{display:block;font-family:Jost,Arial,sans-serif;font-size:16px;color:#4d6064}}
+.note p{{font-size:21px;margin:0 0 16px}}
+.sig{{font-family:Lora,Georgia,serif;font-style:italic;font-weight:600;font-size:26px;margin-top:22px}}
+.sig span{{display:block;font-family:Lora,Georgia,serif;font-style:normal;font-weight:400;font-size:18px;color:#4d6064}}
 .rsvp .wrap{{max-width:640px}}
-.field{{display:block;margin:0 0 18px;font-weight:500;font-size:17px}}
-.field input,.field textarea,select{{display:block;width:100%;margin-top:6px;font:18px Jost,Arial,sans-serif;padding:12px 14px;border:2px solid #cfd8d6;border-radius:12px;background:#fff;color:#14262a;min-height:52px}}
+.field{{display:block;margin:0 0 20px;font-weight:500;font-size:19px}}
+.field input,.field textarea,select{{display:block;width:100%;margin-top:6px;font:20px Lora,Georgia,serif;padding:12px 14px;border:2px solid #cfd8d6;border-radius:12px;background:#fff;color:#14262a;min-height:52px}}
 .choice{{display:flex;flex-wrap:wrap;margin:0 0 18px}}
 .choice label{{flex:1 1 200px;margin:4px;padding:14px 16px;border:2px solid #cfd8d6;border-radius:14px;font-weight:500;cursor:pointer}}
 .choice input,.chk input{{width:24px;height:24px;vertical-align:middle;margin:0 10px 0 0;accent-color:#b5302a}}
 .pick{{border:2px solid #cfd8d6;border-radius:14px;padding:12px 16px;margin:0 0 18px}}
 .pick .chk{{display:block;font-weight:500;margin:8px 0 6px}}
 .pick select{{margin:0 0 8px}}
-.send{{background:#0d4650;color:#fff;border-color:#0d4650;width:100%;font-size:19px;min-height:56px}}
+.send{{background:#0d4650;color:#fff;border-color:#0d4650;width:100%;font-size:21px;min-height:56px}}
 .send[disabled]{{opacity:.5}}
-.msg{{margin:14px 0 0;font-size:17px;color:#3f5357}}
+.msg{{margin:14px 0 0;font-size:19px;color:#3f5357}}
 .done{{display:none;text-align:center;padding:28px 18px;border:2px solid #e3a72f;border-radius:18px;background:#fff}}
-.done h3{{font-size:28px;margin-bottom:8px}}
+.done h3{{font-size:32px;margin-bottom:8px}}
 .contact{{border-top:1px solid #dfe4e2;text-align:center}}
-.num{{font:400 28px Marcellus,Georgia,serif;white-space:nowrap;margin:6px 0 16px}}
+.num{{font:500 30px Lora,Georgia,serif;white-space:nowrap;margin:6px 0 16px}}
 .contact .btn{{margin:4px}}
-.foot{{background:#0a3940;color:#d5e2e1;text-align:center;font-size:15px;padding:28px 18px}}
+.foot{{background:#0a3940;color:#e6eeed;text-align:center;font-size:20px;font-style:italic;padding:32px 18px}}
 .hp{{position:absolute;left:-5000px}}
-@media (min-width:700px){{.names{{font-size:56px}}.arch{{width:330px}}h2{{font-size:40px}}.band{{padding:72px 24px}}}}
+#fw{{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}}
+.hero>*{{position:relative;z-index:1}}.hero>#fw{{position:absolute;z-index:0}}
+@media (min-width:700px){{.names{{font-size:62px}}.arch{{width:340px}}h2{{font-size:44px}}.band{{padding:80px 24px}}.couple{{font-size:42px!important}}.who{{font-size:30px!important}}}}
 </style>
 </head>
 <body>
 <header class="hero">
+  <canvas id="fw" aria-hidden="true"></canvas>
   <div class="bism" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
   <div class="bism-en">In the name of Allah, the Most Gracious, the Most Merciful</div>
   <svg class="arch" viewBox="0 0 400 540" role="img" aria-label="An arched window looking out at night on a house lit with string lights and hung with marigold garlands">{scene()}</svg>
@@ -182,13 +187,16 @@ h2{{font-size:34px}}
 </header>
 
 <section class="band inv">
-  <p><span class="who">Mrs. Nurun Nahar Begum</span><br>and the family of Late Iftekhar Uddin Chowdhury</p>
+  <p class="who">Mrs. Nurun Nahar Begum</p>
+  <p>And the family of</p>
+  <p class="who">Late Iftekhar Uddin Chowdhury</p>
   <hr class="sep">
-  <p>humbly request the honour of your presence and blessings {invite_line}</p>
-  <p class="who" style="margin-top:14px">{GROOM}</p>
-  <p>with</p>
-  <p class="who">{BRIDE}</p>
-  <p>daughter of Late Safat Ibrahim and Mrs. Rifat Sharmin</p>
+  <p>Humbly request the honour of your presence and blessings {invite_line}</p>
+  <p class="couple">{GROOM}</p>
+  <p>With</p>
+  <p class="couple">{BRIDE}</p>
+  <p>Daughter of</p>
+  <p class="who">Late Safat Ibrahim &amp;<br>Mrs. Rifat Sharmin</p>
 </section>
 
 <section class="band cd" id="cd" style="display:none" aria-live="polite">
@@ -206,10 +214,10 @@ h2{{font-size:34px}}
 <section class="band note">
   <div class="wrap">
     <h2 style="margin-bottom:22px">A note from our family</h2>
-    <p>Our family's story began in Dhemushia, Chakaria, and grew up in Chattogram. Through every move and every season it has kept one habit: when something good happens, we gather everyone, set a long table, and make sure no one leaves hungry.</p>
-    <p>This December, the table grows. Tasneef, the middle of three brothers, is bringing Radhia home, and with her a whole new family we are glad to call our own.</p>
-    <p>Both families arrive at this day carrying a father's blessing in memory rather than in person. We feel their absence, and we feel their prayers. We think they would want the room full, so please come and help us fill it.</p>
-    <p class="sig">Nurun Nahar Begum<span>with Tahsin and Towsif</span></p>
+    <p>From Chakaria to Chattogram, our family has always celebrated life's blessings together.</p>
+    <p>This December, our circle grows. Tasneef is bringing Radhia home, and with her a whole new family we are delighted to call our own.</p>
+    <p>We carry the prayers of both fathers in our hearts, and it would mean the world to share this joy with you.</p>
+    <p class="sig">Nurun Nahar Begum<span>With Tahsin and Towsif</span></p>
   </div>
 </section>
 
@@ -249,7 +257,7 @@ h2{{font-size:34px}}
   <a class="btn" href="tel:{CONTACT_TEL}">Call</a>
   <a class="btn" href="https://wa.me/{CONTACT_TEL.lstrip('+')}" target="_blank" rel="noopener">WhatsApp</a>
 </section>
-<footer class="foot">With prayers and gratitude · the family of Dhemushia Zamindar Bari, Chakaria</footer>
+<footer class="foot">With prayers and gratitude 🤲</footer>
 
 <script>
 (function(){{
@@ -269,7 +277,7 @@ function tick(){{
   var d=Date.parse(next.iso)-now;
   if(d<=0){{lab.textContent='The '+next.name.toLowerCase()+' is happening now';row.innerHTML='';return;}}
   lab.textContent='Counting down to the '+next.name.toLowerCase();
-  var u=[[864e5,'days'],[36e5,'hours'],[6e4,'minutes'],[1e3,'seconds']],h='';
+  var u=[[864e5,'Days'],[36e5,'Hours'],[6e4,'Minutes'],[1e3,'Seconds']],h='';
   for(var j=0;j<u.length;j++){{var v=Math.floor(d/u[j][0]);d-=v*u[j][0];h+='<div><b>'+pad(v)+'</b><span>'+u[j][1]+'</span></div>';}}
   row.innerHTML=h;
 }}
@@ -307,6 +315,34 @@ f.addEventListener('submit',function(ev){{
    .catch(function(){{hint.innerHTML='Could not send just now. ';var a=document.createElement('a');a.href=waUrl;a.target='_blank';a.rel='noopener';a.textContent='Send it on WhatsApp instead';hint.appendChild(a);}})
    .then(function(){{btn.disabled=false;btn.textContent='Send RSVP';}});
 }});
+}})();
+</script>
+<script>
+(function(){{
+var c=document.getElementById('fw');if(!c||!c.getContext||!window.requestAnimationFrame)return;
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var x=c.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0,P=[];
+var cols=['#e3a72f','#f7c531','#f08a1c','#f6e7c1','#ffd77d','#e9a86a'];
+function size(){{W=c.offsetWidth;H=c.offsetHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}}
+size();window.addEventListener('resize',size);
+function burst(){{
+  var cx=W*(.1+Math.random()*.8),cy=H*(.06+Math.random()*.3),n=22+Math.floor(Math.random()*12);
+  var col=cols[Math.floor(Math.random()*cols.length)],sp=(W<500?1.1:1.6)+Math.random()*1.2;
+  for(var i=0;i<n;i++){{var a=Math.PI*2*i/n,v=sp*(.75+Math.random()*.4);
+    P.push({{x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:Math.random()<.25?'#fff4d6':col}});}}
+}}
+var t0=null,next=0,RUN=8000;
+function frame(t){{
+  if(t0===null)t0=t;var el=t-t0;
+  if(el<RUN&&t>=next){{burst();next=t+(el<2000?380:850+Math.random()*700);}}
+  x.clearRect(0,0,W,H);
+  for(var i=P.length-1;i>=0;i--){{var p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.022;p.vx*=.986;p.vy*=.986;p.l-=.013;
+    if(p.l<=0){{P.splice(i,1);continue;}}
+    x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,1.7,0,6.2832);x.fill();}}
+  x.globalAlpha=1;
+  if(el<RUN||P.length)requestAnimationFrame(frame);else x.clearRect(0,0,W,H);
+}}
+requestAnimationFrame(frame);
 }})();
 </script>
 </body>

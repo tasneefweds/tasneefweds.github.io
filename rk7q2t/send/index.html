@@ -6,35 +6,35 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Send kit · Tasneef &amp; Radhia</title>
 <style>
-@font-face{font-family:Marcellus;src:url(../../assets/fonts/marcellus.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Jost;font-weight:400;src:url(../../assets/fonts/jost-400.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Jost;font-weight:500;src:url(../../assets/fonts/jost-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lora;font-weight:400;font-style:normal;src:url(../../assets/fonts/lora-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lora;font-weight:500;font-style:normal;src:url(../../assets/fonts/lora-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lora;font-weight:600;font-style:italic;src:url(../../assets/fonts/lora-600-italic.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box}
-body{margin:0;background:#fbfaf7;color:#14262a;font:17px/1.55 Jost,Arial,sans-serif}
+body{margin:0;background:#fbfaf7;color:#14262a;font:19px/1.6 Lora,Georgia,serif}
 header{background:#0d4650;color:#f4f1ea;padding:22px 18px}
-h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.15}
-h1{font-size:28px}
-header p{margin:6px 0 0;font-size:15px;opacity:.85}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-style:italic;font-weight:600;margin:0;line-height:1.15}
+h1{font-size:32px}
+header p{margin:6px 0 0;font-size:17px;opacity:.85}
 .tabs{display:flex;position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #dfe4e2}
-.tabs a{flex:1;text-align:center;padding:14px 8px;font-weight:500;text-decoration:none;color:#4d6064;border-bottom:3px solid transparent}
+.tabs a{flex:1;text-align:center;padding:14px 8px;font-size:18px;font-weight:500;text-decoration:none;color:#4d6064;border-bottom:3px solid transparent}
 .tabs a.on{color:#14262a;border-color:#e3a72f}
 main{max-width:640px;margin:0 auto;padding:18px}
 section{display:none}section.on{display:block}
-.who{background:#eef4f3;border-radius:14px;padding:14px 16px;margin:0 0 18px;font-size:16px}
-.step{font:500 13px Jost,Arial,sans-serif;color:#4d6064;margin:22px 0 8px}
+.who{background:#eef4f3;border-radius:14px;padding:14px 16px;margin:0 0 18px;font-size:18px}
+.step{font:500 15px Lora,Georgia,serif;color:#4d6064;margin:22px 0 8px}
 .cards{display:flex;gap:12px;flex-wrap:wrap}
 .card{flex:1 1 240px;background:#fff;border:1px solid #dfe4e2;border-radius:14px;padding:10px}
 .card img{width:100%;height:auto;border-radius:8px;display:block}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-button{flex:1 1 auto;min-height:46px;padding:10px 14px;border-radius:999px;border:2px solid #0d4650;background:#fff;color:#0d4650;font:500 16px Jost,Arial,sans-serif;cursor:pointer}
+button{flex:1 1 auto;min-height:46px;padding:10px 14px;border-radius:999px;border:2px solid #0d4650;background:#fff;color:#0d4650;font:500 18px Lora,Georgia,serif;cursor:pointer}
 button.pri{background:#0d4650;color:#fff}
 button.ok{background:#1f7a46;border-color:#1f7a46;color:#fff}
 .msg{background:#fff;border:1px solid #dfe4e2;border-radius:14px;padding:14px 16px;margin-bottom:12px}
-.msg h3{font-size:19px;margin-bottom:8px}
-.msg pre{white-space:pre-wrap;font:16px/1.5 Jost,Arial,sans-serif;margin:0 0 10px}
-.warn{border-left:4px solid #b5302a;background:#fff4f2;padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15px}
-.tip{border-left:4px solid #e3a72f;background:#fff9ec;padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#14262a;color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
+.msg h3{font-size:22px;margin-bottom:8px}
+.msg pre{white-space:pre-wrap;font:18px/1.55 Lora,Georgia,serif;margin:0 0 10px}
+.warn{border-left:4px solid #b5302a;background:#fff4f2;padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:17px}
+.tip{border-left:4px solid #e3a72f;background:#fff9ec;padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:17px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#14262a;color:#fff;padding:10px 18px;border-radius:999px;font-size:17px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
 #toast.show{opacity:1}
 </style>
 </head>
@@ -48,13 +48,13 @@ button.ok{background:#1f7a46;border-color:#1f7a46;color:#fff}
 
 <section id="both" class="on">
   <p class="who"><b>For:</b> guests you invited to <b>both</b> events on the phone (about 100). Link: tasneefweds.github.io/rk7q2t/</p>
-  <p class="step">STEP 1 · SEND BOTH CARDS</p>
+  <p class="step">Step 1 · Send both cards</p>
   <div class="cards">
     <div class="card"><img src="cards/wedding-card.png" alt="Wedding card, 22 December"><div class="row"><button class="pri" data-share="wedding-card">Share</button><button data-copyimg="wedding-card">Copy image</button></div></div>
     <div class="card"><img src="cards/reception-card.png" alt="Reception card, 23 December"><div class="row"><button class="pri" data-share="reception-card">Share</button><button data-copyimg="reception-card">Copy image</button></div></div>
   </div>
   <div class="row"><button class="pri" data-share="wedding-card,reception-card">Share both cards at once</button></div>
-  <p class="step">STEP 2 · SEND ONE MESSAGE (AS A SEPARATE MESSAGE, NOT A PHOTO CAPTION)</p>
+  <p class="step">Step 2 · Send one message (as a separate message, not a photo caption)</p>
   <p class="tip">Send the text as its own message so WhatsApp shows the invitation preview. In a photo caption the link still works, but no preview appears.</p>
   <div class="msg"><h3>Elders · formal</h3><pre id="b1">Assalamu Alaikum. As we discussed on the phone, it would be our honour to have you with us for Tasneef's wedding and reception, InshaAllah.
 
@@ -80,11 +80,11 @@ Tahsin</pre><button data-copy="b2">Copy message</button></div>
 <section id="wedding">
   <p class="who"><b>For:</b> guests you invited to the <b>wedding only</b> (about 500). Link: tasneefweds.github.io</p>
   <p class="warn"><b>Check before sending:</b> no Reception card, and no link with <b>/rk7q2t/</b>. If you forward from a chat where you sent the wedding + reception set, re-check what's selected.</p>
-  <p class="step">STEP 1 · SEND THE WEDDING CARD ONLY</p>
+  <p class="step">Step 1 · Send the wedding card only</p>
   <div class="cards">
     <div class="card"><img src="cards/wedding-card.png" alt="Wedding card, 22 December"><div class="row"><button class="pri" data-share="wedding-card">Share</button><button data-copyimg="wedding-card">Copy image</button></div></div>
   </div>
-  <p class="step">STEP 2 · SEND ONE MESSAGE (AS A SEPARATE MESSAGE)</p>
+  <p class="step">Step 2 · Send one message (as a separate message)</p>
   <div class="msg"><h3>Elders · formal</h3><pre id="w1">Assalamu Alaikum. As we discussed on the phone, it would be our honour to have you with us for Tasneef's wedding, InshaAllah.
 
 Tuesday, 22 December, 7:30 pm

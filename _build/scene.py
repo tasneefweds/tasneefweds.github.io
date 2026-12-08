@@ -1,6 +1,18 @@
 import math
 def bezier(p0,p1,p2,t):
     return ((1-t)**2*p0[0]+2*(1-t)*t*p1[0]+t*t*p2[0],(1-t)**2*p0[1]+2*(1-t)*t*p1[1]+t*t*p2[1])
+def burst(cx,cy,r,n,cols):
+    import math as m
+    out=[]
+    for i in range(n):
+        a=2*m.pi*i/n
+        x1,y1=cx+m.cos(a)*r*.35,cy+m.sin(a)*r*.35
+        x2,y2=cx+m.cos(a)*r,cy+m.sin(a)*r
+        c=cols[i%len(cols)]
+        out.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{c}" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>')
+        out.append(f'<circle cx="{x2:.1f}" cy="{y2:.1f}" r="1.6" fill="{c}"/>')
+    out.append(f'<circle cx="{cx}" cy="{cy}" r="2" fill="#fff4d6"/>')
+    return '<g>'+''.join(out)+'</g>'
 def scene(uid=''):
     u=lambda s:s+uid
     o=[]
@@ -15,6 +27,9 @@ def scene(uid=''):
 <rect width="400" height="540" fill="url(#{u('glow')})"/>
 <g fill="#f4f1ea" opacity=".85"><circle cx="110" cy="200" r="1.4"/><circle cx="300" cy="215" r="1.2"/><circle cx="200" cy="120" r="1"/><circle cx="150" cy="160" r="1"/><circle cx="320" cy="180" r="1.3"/><circle cx="95" cy="250" r="1"/></g>
 <g class="moon"><circle cx="250" cy="158" r="27" fill="#f6e7c1" mask="url(#{u('cres')})"/></g>''')
+    o.append(burst(122,150,24,14,['#f7c531','#f08a1c','#f6e7c1']))
+    o.append(burst(178,96,14,10,['#e3a72f','#ffd77d']))
+    o.append(burst(318,226,12,9,['#f6e7c1','#f08a1c']))
     # trees
     o.append('<g fill="#0a2329"><ellipse cx="62" cy="420" rx="48" ry="60"/><ellipse cx="96" cy="452" rx="34" ry="42"/><ellipse cx="340" cy="418" rx="46" ry="62"/><ellipse cx="306" cy="455" rx="32" ry="40"/></g>')
     # house
