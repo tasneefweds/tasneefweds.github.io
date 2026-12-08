@@ -234,12 +234,12 @@ function collect(){
   var yes=att()==='Yes';
   return {name:$('fName').value.replace(/^\s+|\s+$/g,''),phone:$('fPhone').value.replace(/^\s+|\s+$/g,''),attending:att(),
     wedding:(yes&&$('cWed').checked)?$('nWed').value:'0',
-    reception:(yes&&$('cRec')&&$('cRec').checked)?$('nRec').value:'0',
+    reception:(yes&&$('cRec').checked)?$('nRec').value:'0',
     message:$('fMsg').value.replace(/^\s+|\s+$/g,''),version:VERSION,website:$('fWeb').value};
 }
 function waText(d){
   var t='Assalamu Alaikum! RSVP for Tasneef & Radhia\nName: '+d.name+'\nAttending: '+d.attending;
-  if(d.attending==='Yes'){t+='\nWedding (22 Dec): '+d.wedding;if($('cRec'))t+='\nReception (23 Dec): '+d.reception;}
+  if(d.attending==='Yes'){t+='\nWedding (22 Dec): '+d.wedding;t+='\nReception (23 Dec): '+d.reception;}
   if(d.message)t+='\nMessage: '+d.message;return t;
 }
 function done(txt){f.style.display='none';$('done').style.display='block';$('doneTxt').textContent=txt;}

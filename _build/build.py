@@ -71,6 +71,11 @@ def page(variant):
         invite_line = "at the wedding of their son"
     events_html = "".join(event_card(k) for k in keys)
     grid_cls = "ev-grid two" if full else "ev-grid one"
+    # Reception-only JS: left out entirely on the wedding-only page (CLAUDE.md rule 1).
+    # Code.gs records reception as 0 for any wedding-only submission, so no field is needed there.
+    js_rec_field = "    reception:(yes&&$('cRec').checked)?$('nRec').value:'0',\n" if full else ""
+    js_rec_wa = "t+='\\nReception (23 Dec): '+d.reception;" if full else ""
+    js_rec_check = "&&d.reception==='0'" if full else ""
     js_events = json.dumps([{"k": k, "name": EVENTS[k]["name"], "iso": EVENTS[k]["iso"]} for k in keys])
     rec_pick = """
         <label class="chk"><input type="checkbox" id="cRec" name="rec"> Reception · 23 Dec</label>
@@ -280,12 +285,11 @@ function collect(){{
   var yes=att()==='Yes';
   return {{name:$('fName').value.replace(/^\\s+|\\s+$/g,''),phone:$('fPhone').value.replace(/^\\s+|\\s+$/g,''),attending:att(),
     wedding:(yes&&$('cWed').checked)?$('nWed').value:'0',
-    reception:(yes&&$('cRec')&&$('cRec').checked)?$('nRec').value:'0',
-    message:$('fMsg').value.replace(/^\\s+|\\s+$/g,''),version:VERSION,website:$('fWeb').value}};
+{js_rec_field}    message:$('fMsg').value.replace(/^\\s+|\\s+$/g,''),version:VERSION,website:$('fWeb').value}};
 }}
 function waText(d){{
   var t='Assalamu Alaikum! RSVP for Tasneef & Radhia\\nName: '+d.name+'\\nAttending: '+d.attending;
-  if(d.attending==='Yes'){{t+='\\nWedding (22 Dec): '+d.wedding;if($('cRec'))t+='\\nReception (23 Dec): '+d.reception;}}
+  if(d.attending==='Yes'){{t+='\\nWedding (22 Dec): '+d.wedding;{js_rec_wa}}}
   if(d.message)t+='\\nMessage: '+d.message;return t;
 }}
 function done(txt){{f.style.display='none';$('done').style.display='block';$('doneTxt').textContent=txt;}}
@@ -293,7 +297,7 @@ $('again').addEventListener('click',function(){{f.reset();sync();$('done').style
 f.addEventListener('submit',function(ev){{
   ev.preventDefault();var d=collect(),hint=$('rHint');
   if(!d.name){{hint.textContent='Please write your name.';$('fName').focus();return;}}
-  if(d.attending==='Yes'&&d.wedding==='0'&&d.reception==='0'){{hint.textContent='Please tick at least one event.';return;}}
+  if(d.attending==='Yes'&&d.wedding==='0'{js_rec_check}){{hint.textContent='Please tick at least one event.';return;}}
   var waUrl='https://wa.me/'+WA+'?text='+encodeURIComponent(waText(d));
   if(!SHEET_URL||!window.fetch){{hint.innerHTML='';var a=document.createElement('a');a.href=waUrl;a.target='_blank';a.rel='noopener';a.className='btn';a.textContent='Send this reply on WhatsApp';hint.appendChild(a);return;}}
   var btn=$('sendBtn');btn.disabled=true;btn.textContent='Sending…';
