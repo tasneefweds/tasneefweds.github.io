@@ -1,0 +1,322 @@
+"""Builds both invitation sites into /home/claude/site.
+
+  /index.html            wedding-only (all guests)
+  /<FULL_SLUG>/index.html wedding + reception (reception guests only)
+
+Edit the CONFIG block or the page text below, then run from the repo root: python3 _build/build.py
+"""
+import html, json, os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from scene import scene
+
+# ---------------- CONFIG ----------------
+BASE_URL = os.environ.get("BASE_URL", "https://tasneefweds.github.io/")  # final site address, with trailing slash
+FULL_SLUG = "rk7q2t"            # unguessable folder for the wedding + reception version
+SHEET_URL = os.environ.get("SHEET_URL", "https://script.google.com/macros/s/AKfycbzI7VhX-sNf3m4oQfaoqInTaGUQIgPGr1WUVPU79_NBm-otnQNqH0b_WD8klPReIea2Ag/exec")  # Apps Script web-app URL (…/exec); empty = WhatsApp fallback only
+CONTACT_NAME = "Towsif If Nur Sayed"
+CONTACT_TEL = "+8801330369115"
+CONTACT_SHOW = "+880 1330 369115"
+GROOM = "Tasneef If Noor Sayed"
+BRIDE = "Radhia Ibrahim"
+OUT = os.environ.get("OUT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repo root
+# ----------------------------------------
+
+EVENTS = {
+    "wed": dict(name="Wedding", day="22", wd="Tuesday", iso="2026-12-22T19:30:00+06:00",
+                g="20261222T133000Z/20261222T170000Z", host="Hosted by the bride’s family",
+                venue="City Hall Convention Center", addr="Agrabad Access Road, Chattogram",
+                map="https://share.google/rOHKFy4sctIEGJfi3", colour="#b5302a"),
+    "rec": dict(name="Reception", day="23", wd="Wednesday", iso="2026-12-23T19:30:00+06:00",
+                g="20261223T133000Z/20261223T170000Z", host="Hosted by the groom’s family",
+                venue="Bonanza Port Restaurant", addr="Port Building (Bandar Bhaban), Port Colony Road, Chattogram",
+                map="https://maps.app.goo.gl/E3vREJkMsTi5Haz57", colour="#9a6409"),
+}
+e = html.escape
+
+
+def gcal(ev):
+    from urllib.parse import quote
+    return ("https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + quote(f"{ev['name']}: Tasneef & Radhia")
+            + "&dates=" + ev["g"] + "&location=" + quote(ev["venue"] + ", " + ev["addr"])
+            + "&details=" + quote(f"Contact: {CONTACT_NAME}, {CONTACT_SHOW}"))
+
+
+def event_card(k):
+    ev = EVENTS[k]
+    return f"""
+<article class="ev">
+  <div class="ev-top" style="background:{ev['colour']}"><div class="day">{ev['day']}</div><div><h3>{ev['name']}</h3><small>{ev['wd']}, December 2026</small></div></div>
+  <div class="ev-body">
+    <p><span class="lbl">Time</span> 7:30 pm</p>
+    <p><span class="lbl">Venue</span> <b>{e(ev['venue'])}</b><br>{e(ev['addr'])}</p>
+    <p class="host">{ev['host']}</p>
+    <div class="acts"><a class="btn" href="{ev['map']}" target="_blank" rel="noopener">Open in Maps</a><a class="btn" href="{e(gcal(ev))}" target="_blank" rel="noopener">Add to calendar</a></div>
+  </div>
+</article>"""
+
+
+def page(variant):
+    full = variant == "full"
+    keys = ["wed", "rec"] if full else ["wed"]
+    pre = "../" if full else ""
+    url = BASE_URL + (FULL_SLUG + "/" if full else "")
+    thumb = BASE_URL + ("assets/preview-full.jpg" if full else "assets/preview-wedding.jpg")
+    if full:
+        dates = "Wedding · <b>Tuesday 22 December</b><br>Reception · <b>Wednesday 23 December</b><br>2026 · Chattogram"
+        ogdesc = "Wedding on 22 December and reception on 23 December 2026, Chattogram. Tap for details and RSVP."
+        invite_line = "at the wedding and wedding reception of their son"
+    else:
+        dates = "Wedding · <b>Tuesday 22 December 2026</b><br>7:30 pm · Chattogram"
+        ogdesc = "Wedding on Tuesday 22 December 2026, 7:30 pm, Chattogram. Tap for details and RSVP."
+        invite_line = "at the wedding of their son"
+    events_html = "".join(event_card(k) for k in keys)
+    grid_cls = "ev-grid two" if full else "ev-grid one"
+    js_events = json.dumps([{"k": k, "name": EVENTS[k]["name"], "iso": EVENTS[k]["iso"]} for k in keys])
+    rec_pick = """
+        <label class="chk"><input type="checkbox" id="cRec" name="rec"> Reception · 23 Dec</label>
+        <select id="nRec" aria-label="Guests for the reception"></select>""" if full else ""
+    wa_noscript = "https://wa.me/" + CONTACT_TEL.lstrip("+")
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{'Tasneef &amp; Radhia' if full else 'Tasneef &amp; Radhia · Wedding'}</title>
+<meta name="description" content="{e(ogdesc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="Tasneef &amp; Radhia">
+<meta property="og:description" content="{e(ogdesc)}">
+<meta property="og:image" content="{thumb}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d4650">
+<link rel="preload" href="{pre}assets/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{{font-family:Marcellus;src:url({pre}assets/fonts/marcellus.woff2) format("woff2");font-display:swap}}
+@font-face{{font-family:Jost;font-weight:400;src:url({pre}assets/fonts/jost-400.woff2) format("woff2");font-display:swap}}
+@font-face{{font-family:Jost;font-weight:500;src:url({pre}assets/fonts/jost-500.woff2) format("woff2");font-display:swap}}
+@font-face{{font-family:AmiriB;src:url({pre}assets/fonts/amiri-bismillah.woff2) format("woff2");font-display:swap}}
+*{{box-sizing:border-box}}
+html{{-webkit-text-size-adjust:100%}}
+body{{margin:0;background:#fbfaf7;color:#14262a;font:18px/1.6 Jost,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}}
+h1,h2,h3{{font-family:Marcellus,Georgia,"Times New Roman",serif;font-weight:400;line-height:1.1;margin:0}}
+h2{{font-size:34px}}
+.band{{padding:56px 20px}}
+.wrap{{max-width:1000px;margin:0 auto}}
+.btn{{display:inline-block;min-height:48px;padding:12px 20px;border-radius:999px;font:500 17px Jost,Arial,sans-serif;text-decoration:none;border:2px solid #0d4650;color:#0d4650;background:#fff;cursor:pointer;text-align:center;line-height:1.3}}
+.btn:focus,input:focus,select:focus,textarea:focus{{outline:3px solid #e3a72f;outline-offset:2px}}
+.hero{{background:#0d4650;background:radial-gradient(120% 80% at 50% 0%,#145a66 0%,#0d4650 45%,#0a3940 100%);color:#f4f1ea;text-align:center;padding:36px 18px 56px}}
+.bism{{font-family:AmiriB,"Traditional Arabic","Arabic Typesetting",serif;font-size:32px;line-height:1.4;color:#e3a72f}}
+.bism-en{{font-size:15px;opacity:.85;margin:2px 0 18px}}
+.arch{{width:300px;max-width:76%;height:auto;display:block;margin:0 auto}}
+.moon{{animation:rise 2.4s ease-out both}}
+@keyframes rise{{from{{transform:translateY(40px);opacity:0}}to{{transform:none;opacity:1}}}}
+@media (prefers-reduced-motion:reduce){{.moon{{animation:none}}}}
+.names{{font-size:44px;margin-top:22px}}
+.amp{{display:block;font-size:26px;color:#e3a72f;margin:6px 0}}
+.dates{{margin:16px 0 0;font-size:18px}}
+.dates b{{font-weight:500;color:#f2b843}}
+.inv{{text-align:center}}
+.inv p{{max-width:620px;margin:0 auto;font-size:19px;color:#3f5357}}
+.who{{font-family:Marcellus,Georgia,serif;color:#14262a!important;font-size:23px!important}}
+.sep{{width:56px;height:1px;background:#e3a72f;margin:22px auto;border:0}}
+.cd{{background:#0d4650;color:#f4f1ea;text-align:center}}
+.cd-label{{font-size:18px;margin:0 0 16px}}
+.cd-row{{display:flex;justify-content:center;flex-wrap:wrap}}
+.cd-row div{{min-width:62px;margin:0 6px}}
+.cd-row b{{display:block;font:400 46px/1 Marcellus,Georgia,serif}}
+.cd-row span{{font-size:15px;opacity:.8}}
+.ev-grid{{display:flex;flex-wrap:wrap;justify-content:center;margin:24px -12px 0}}
+.ev{{background:#fff;border:1px solid #dfe4e2;border-radius:18px;overflow:hidden;margin:12px;flex:1 1 380px;max-width:480px}}
+.ev-top{{padding:20px 22px;color:#fff;display:flex;align-items:center}}
+.ev-top .day{{font:400 62px/1 Marcellus,Georgia,serif;margin-right:18px}}
+.ev-top h3{{font-size:30px}}
+.ev-top small{{display:block;font-size:16px;margin-top:4px}}
+.ev-body{{padding:20px 22px 24px}}
+.ev-body p{{margin:0 0 12px}}
+.lbl{{display:inline-block;width:64px;color:#4d6064;font-size:16px;vertical-align:top}}
+.ev-body b{{font-weight:500}}
+.host{{font-size:16px;color:#4d6064}}
+.acts .btn{{margin:6px 8px 0 0}}
+.note{{background:#eef4f3}}
+.note .wrap{{max-width:680px}}
+.note p{{font-size:19px;margin:0 0 16px}}
+.sig{{font-family:Marcellus,Georgia,serif;font-size:21px;margin-top:22px}}
+.sig span{{display:block;font-family:Jost,Arial,sans-serif;font-size:16px;color:#4d6064}}
+.rsvp .wrap{{max-width:640px}}
+.field{{display:block;margin:0 0 18px;font-weight:500;font-size:17px}}
+.field input,.field textarea,select{{display:block;width:100%;margin-top:6px;font:18px Jost,Arial,sans-serif;padding:12px 14px;border:2px solid #cfd8d6;border-radius:12px;background:#fff;color:#14262a;min-height:52px}}
+.choice{{display:flex;flex-wrap:wrap;margin:0 0 18px}}
+.choice label{{flex:1 1 200px;margin:4px;padding:14px 16px;border:2px solid #cfd8d6;border-radius:14px;font-weight:500;cursor:pointer}}
+.choice input,.chk input{{width:24px;height:24px;vertical-align:middle;margin:0 10px 0 0;accent-color:#b5302a}}
+.pick{{border:2px solid #cfd8d6;border-radius:14px;padding:12px 16px;margin:0 0 18px}}
+.pick .chk{{display:block;font-weight:500;margin:8px 0 6px}}
+.pick select{{margin:0 0 8px}}
+.send{{background:#0d4650;color:#fff;border-color:#0d4650;width:100%;font-size:19px;min-height:56px}}
+.send[disabled]{{opacity:.5}}
+.msg{{margin:14px 0 0;font-size:17px;color:#3f5357}}
+.done{{display:none;text-align:center;padding:28px 18px;border:2px solid #e3a72f;border-radius:18px;background:#fff}}
+.done h3{{font-size:28px;margin-bottom:8px}}
+.contact{{border-top:1px solid #dfe4e2;text-align:center}}
+.num{{font:400 28px Marcellus,Georgia,serif;white-space:nowrap;margin:6px 0 16px}}
+.contact .btn{{margin:4px}}
+.foot{{background:#0a3940;color:#d5e2e1;text-align:center;font-size:15px;padding:28px 18px}}
+.hp{{position:absolute;left:-5000px}}
+@media (min-width:700px){{.names{{font-size:56px}}.arch{{width:330px}}h2{{font-size:40px}}.band{{padding:72px 24px}}}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="bism" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+  <div class="bism-en">In the name of Allah, the Most Gracious, the Most Merciful</div>
+  <svg class="arch" viewBox="0 0 400 540" role="img" aria-label="An arched window looking out at night on a house lit with string lights and hung with marigold garlands">{scene()}</svg>
+  <h1 class="names">{GROOM}<span class="amp">&amp;</span>{BRIDE}</h1>
+  <p class="dates">{dates}</p>
+</header>
+
+<section class="band inv">
+  <p><span class="who">Mrs. Nurun Nahar Begum</span><br>and the family of Late Iftekhar Uddin Chowdhury</p>
+  <hr class="sep">
+  <p>humbly request the honour of your presence and blessings {invite_line}</p>
+  <p class="who" style="margin-top:14px">{GROOM}</p>
+  <p>with</p>
+  <p class="who">{BRIDE}</p>
+  <p>daughter of Late Safat Ibrahim and Mrs. Rifat Sharmin</p>
+</section>
+
+<section class="band cd" id="cd" style="display:none" aria-live="polite">
+  <p class="cd-label" id="cdLabel"></p>
+  <div class="cd-row" id="cdRow"></div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 style="text-align:center">{'The celebrations' if full else 'The wedding'}</h2>
+    <div class="{grid_cls}">{events_html}</div>
+  </div>
+</section>
+
+<section class="band note">
+  <div class="wrap">
+    <h2 style="margin-bottom:22px">A note from our family</h2>
+    <p>Our family's story began in Dhemushia, Chakaria, and grew up in Chattogram. Through every move and every season it has kept one habit: when something good happens, we gather everyone, set a long table, and make sure no one leaves hungry.</p>
+    <p>This December, the table grows. Tasneef, the middle of three brothers, is bringing Radhia home, and with her a whole new family we are glad to call our own.</p>
+    <p>Both families arrive at this day carrying a father's blessing in memory rather than in person. We feel their absence, and we feel their prayers. We think they would want the room full, so please come and help us fill it.</p>
+    <p class="sig">Nurun Nahar Begum<span>with Tahsin and Towsif</span></p>
+  </div>
+</section>
+
+<section class="band rsvp" id="rsvp">
+  <div class="wrap">
+    <h2>RSVP</h2>
+    <p class="msg" style="margin-bottom:22px">Please reply as early as you can so we can plan seating.</p>
+    <noscript><p>To reply, please send a WhatsApp message to {CONTACT_NAME} at <a href="{wa_noscript}">{CONTACT_SHOW}</a>.</p></noscript>
+    <form id="rf" novalidate>
+      <label class="field">Your name<input id="fName" name="name" autocomplete="name" placeholder="Full name" required></label>
+      <label class="field">Mobile number (optional)<input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="01XXXXXXXXX"></label>
+      <div class="choice" role="radiogroup" aria-label="Will you attend?">
+        <label><input type="radio" name="att" value="Yes" checked> Yes, inshaAllah</label>
+        <label><input type="radio" name="att" value="No"> Sorry, can't make it</label>
+      </div>
+      <div class="pick" id="pick">
+        <label class="chk"><input type="checkbox" id="cWed" name="wed" checked> Wedding · 22 Dec</label>
+        <select id="nWed" aria-label="Guests for the wedding"></select>{rec_pick}
+      </div>
+      <label class="field">Message (optional)<textarea id="fMsg" name="message" rows="3" placeholder="A prayer, a wish, or anything we should know"></textarea></label>
+      <input class="hp" id="fWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn send" type="submit" id="sendBtn">Send RSVP</button>
+      <p class="msg" id="rHint"></p>
+    </form>
+    <div class="done" id="done" role="status">
+      <h3>Thank you!</h3>
+      <p id="doneTxt">We've received your reply.</p>
+      <button class="btn" type="button" id="again">Send another reply</button>
+    </div>
+  </div>
+</section>
+
+<section class="band contact">
+  <p class="msg">For directions or any questions, please contact</p>
+  <h3 style="font-size:26px;margin-top:8px">{CONTACT_NAME}</h3>
+  <p class="num">{CONTACT_SHOW}</p>
+  <a class="btn" href="tel:{CONTACT_TEL}">Call</a>
+  <a class="btn" href="https://wa.me/{CONTACT_TEL.lstrip('+')}" target="_blank" rel="noopener">WhatsApp</a>
+</section>
+<footer class="foot">With prayers and gratitude · the family of Dhemushia Zamindar Bari, Chakaria</footer>
+
+<script>
+(function(){{
+var EV={js_events};
+var SHEET_URL={json.dumps(SHEET_URL)};
+var VERSION={json.dumps('wedding+reception' if full else 'wedding-only')};
+var WA={json.dumps(CONTACT_TEL.lstrip('+'))};
+function $(id){{return document.getElementById(id);}}
+function pad(n){{return (n<10?'0':'')+n;}}
+/* countdown */
+var cd=$('cd'),row=$('cdRow'),lab=$('cdLabel');
+function tick(){{
+  var now=Date.now(),next=null;
+  for(var i=0;i<EV.length;i++){{if(Date.parse(EV[i].iso)+3*3600e3>now){{next=EV[i];break;}}}}
+  if(!next){{cd.style.display='none';return;}}
+  cd.style.display='block';
+  var d=Date.parse(next.iso)-now;
+  if(d<=0){{lab.textContent='The '+next.name.toLowerCase()+' is happening now';row.innerHTML='';return;}}
+  lab.textContent='Counting down to the '+next.name.toLowerCase();
+  var u=[[864e5,'days'],[36e5,'hours'],[6e4,'minutes'],[1e3,'seconds']],h='';
+  for(var j=0;j<u.length;j++){{var v=Math.floor(d/u[j][0]);d-=v*u[j][0];h+='<div><b>'+pad(v)+'</b><span>'+u[j][1]+'</span></div>';}}
+  row.innerHTML=h;
+}}
+if(!isNaN(Date.parse('2026-12-22T19:30:00+06:00'))){{tick();setInterval(tick,1000);}}
+/* RSVP */
+var opts='';for(var i=1;i<=12;i++)opts+='<option value="'+i+'">'+i+(i>1?' guests':' guest')+'</option>';
+$('nWed').innerHTML=opts; if($('nRec'))$('nRec').innerHTML=opts;
+var f=$('rf');
+function att(){{var r=f.querySelectorAll('input[name=att]');for(var i=0;i<r.length;i++)if(r[i].checked)return r[i].value;return 'Yes';}}
+function sync(){{$('pick').style.display=att()==='Yes'?'block':'none';}}
+f.addEventListener('change',sync);sync();
+function collect(){{
+  var yes=att()==='Yes';
+  return {{name:$('fName').value.replace(/^\\s+|\\s+$/g,''),phone:$('fPhone').value.replace(/^\\s+|\\s+$/g,''),attending:att(),
+    wedding:(yes&&$('cWed').checked)?$('nWed').value:'0',
+    reception:(yes&&$('cRec')&&$('cRec').checked)?$('nRec').value:'0',
+    message:$('fMsg').value.replace(/^\\s+|\\s+$/g,''),version:VERSION,website:$('fWeb').value}};
+}}
+function waText(d){{
+  var t='Assalamu Alaikum! RSVP for Tasneef & Radhia\\nName: '+d.name+'\\nAttending: '+d.attending;
+  if(d.attending==='Yes'){{t+='\\nWedding (22 Dec): '+d.wedding;if($('cRec'))t+='\\nReception (23 Dec): '+d.reception;}}
+  if(d.message)t+='\\nMessage: '+d.message;return t;
+}}
+function done(txt){{f.style.display='none';$('done').style.display='block';$('doneTxt').textContent=txt;}}
+$('again').addEventListener('click',function(){{f.reset();sync();$('done').style.display='none';f.style.display='block';$('rHint').textContent='';}});
+f.addEventListener('submit',function(ev){{
+  ev.preventDefault();var d=collect(),hint=$('rHint');
+  if(!d.name){{hint.textContent='Please write your name.';$('fName').focus();return;}}
+  if(d.attending==='Yes'&&d.wedding==='0'&&d.reception==='0'){{hint.textContent='Please tick at least one event.';return;}}
+  var waUrl='https://wa.me/'+WA+'?text='+encodeURIComponent(waText(d));
+  if(!SHEET_URL||!window.fetch){{hint.innerHTML='';var a=document.createElement('a');a.href=waUrl;a.target='_blank';a.rel='noopener';a.className='btn';a.textContent='Send this reply on WhatsApp';hint.appendChild(a);return;}}
+  var btn=$('sendBtn');btn.disabled=true;btn.textContent='Sending…';
+  var body=[];for(var k in d)body.push(encodeURIComponent(k)+'='+encodeURIComponent(d[k]));
+  fetch(SHEET_URL,{{method:'POST',mode:'no-cors',headers:{{'Content-Type':'application/x-www-form-urlencoded'}},body:body.join('&')}})
+   .then(function(){{done(d.attending==='Yes'?'We’ve noted your reply, '+d.name+'. We look forward to seeing you.':'We’ve noted your reply, '+d.name+'. You will be missed, and we are grateful for your prayers.');}})
+   .catch(function(){{hint.innerHTML='Could not send just now. ';var a=document.createElement('a');a.href=waUrl;a.target='_blank';a.rel='noopener';a.textContent='Send it on WhatsApp instead';hint.appendChild(a);}})
+   .then(function(){{btn.disabled=false;btn.textContent='Send RSVP';}});
+}});
+}})();
+</script>
+</body>
+</html>
+"""
+
+
+def main():
+    os.makedirs(OUT + "/" + FULL_SLUG, exist_ok=True)
+    open(OUT + "/index.html", "w").write(page("wedding"))
+    open(OUT + "/" + FULL_SLUG + "/index.html", "w").write(page("full"))
+    open(OUT + "/robots.txt", "w").write("User-agent: *\nDisallow: /\n")
+    print("built", OUT, "| BASE_URL", BASE_URL, "| SHEET_URL", SHEET_URL or "(none)")
+
+
+if __name__ == "__main__":
+    main()
