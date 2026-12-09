@@ -55,6 +55,16 @@ def event_card(k):
 </article>"""
 
 
+ORN = ('<svg class="orn" viewBox="0 0 220 28" aria-hidden="true">'
+       '<path class="ln" pathLength="1" d="M92 14H12"/><path class="ln" pathLength="1" d="M128 14H208"/>'
+       '<circle class="bd b1" cx="98" cy="14" r="3.4" fill="#f7c531"/><circle class="bd b3" cx="122" cy="14" r="3.4" fill="#f7c531"/>'
+       '<circle class="bd b2" cx="110" cy="14" r="5.2" fill="#f08a1c"/>'
+       '<path class="bd b3" d="M107 21l3 6 3-6z" fill="#3f8a4a"/>'
+       '<circle class="bd b1" cx="12" cy="14" r="1.8" fill="#e3a72f"/><circle class="bd b1" cx="208" cy="14" r="1.8" fill="#e3a72f"/></svg>')
+
+ORN_L = ORN.replace('class="orn"', 'class="orn orn-l"')
+
+
 def page(variant):
     full = variant == "full"
     keys = ["wed", "rec"] if full else ["wed"]
@@ -85,6 +95,7 @@ def page(variant):
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(){{var d=document.documentElement;try{{if('IntersectionObserver' in window&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){{d.className+=' rv';setTimeout(function(){{if(!window.__rv)d.className=d.className.replace(' rv','');}},2500);}}}}catch(e){{}}}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{'Tasneef &amp; Radhia' if full else 'Tasneef &amp; Radhia · Wedding'}</title>
 <meta name="description" content="{e(ogdesc)}">
@@ -173,6 +184,17 @@ h2{{font-size:36px;color:#0d4650}}
 .hp{{position:absolute;left:-5000px}}
 #fw{{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}}
 .hero>*{{position:relative;z-index:1}}.hero>#fw{{position:absolute;z-index:0}}
+html.rv .reveal{{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}}
+html.rv .reveal.in{{opacity:1;transform:none}}
+.orn{{display:block;width:220px;max-width:70%;height:auto;margin:0 auto 22px}}
+.orn-l{{margin:0 0 22px;max-width:220px}}
+.orn .ln{{fill:none;stroke:#e3a72f;stroke-width:1.5;stroke-linecap:round}}
+html.rv .reveal .orn .ln{{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s .3s ease}}
+html.rv .reveal.in .orn .ln{{stroke-dashoffset:0}}
+html.rv .reveal .orn .bd{{transform:scale(0);transform-box:fill-box;transform-origin:center;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}}
+html.rv .reveal.in .orn .bd{{transform:scale(1)}}
+html.rv .reveal.in .orn .b1{{transition-delay:.9s}}html.rv .reveal.in .orn .b2{{transition-delay:1s}}html.rv .reveal.in .orn .b3{{transition-delay:1.1s}}
+@media (prefers-reduced-motion:reduce){{html.rv .reveal{{opacity:1;transform:none}}}}
 @media (min-width:700px){{.names{{font-size:62px}}.arch{{width:340px}}h2{{font-size:44px}}.band{{padding:80px 24px}}.couple{{font-size:42px!important}}.who{{font-size:30px!important}}}}
 </style>
 </head>
@@ -186,7 +208,8 @@ h2{{font-size:36px;color:#0d4650}}
   <p class="dates">{dates}</p>
 </header>
 
-<section class="band inv">
+<section class="band inv reveal">
+  {ORN}
   <p class="who">Mrs. Nurun Nahar Begum</p>
   <p>And the family of</p>
   <p class="who">Late Iftekhar Uddin Chowdhury</p>
@@ -199,20 +222,22 @@ h2{{font-size:36px;color:#0d4650}}
   <p class="who">Late Safat Ibrahim &amp;<br>Mrs. Rifat Sharmin</p>
 </section>
 
-<section class="band cd" id="cd" style="display:none" aria-live="polite">
+<section class="band cd reveal" id="cd" style="display:none" aria-live="polite">
   <p class="cd-label" id="cdLabel"></p>
   <div class="cd-row" id="cdRow"></div>
 </section>
 
-<section class="band">
+<section class="band reveal">
   <div class="wrap">
+    {ORN}
     <h2 style="text-align:center">{'The celebrations' if full else 'The wedding'}</h2>
     <div class="{grid_cls}">{events_html}</div>
   </div>
 </section>
 
-<section class="band note">
+<section class="band note reveal">
   <div class="wrap">
+    {ORN_L}
     <h2 style="margin-bottom:22px">A note from our family</h2>
     <p>From Chakaria to Chattogram, our family has always celebrated life's blessings together.</p>
     <p>This December, our circle grows. Tasneef is bringing Radhia home, and with her a whole new family we are delighted to call our own.</p>
@@ -221,8 +246,9 @@ h2{{font-size:36px;color:#0d4650}}
   </div>
 </section>
 
-<section class="band rsvp" id="rsvp">
+<section class="band rsvp reveal" id="rsvp">
   <div class="wrap">
+    {ORN_L}
     <h2>RSVP</h2>
     <p class="msg" style="margin-bottom:22px">Please reply as early as you can so we can plan seating.</p>
     <noscript><p>To reply, please send a WhatsApp message to {CONTACT_NAME} at <a href="{wa_noscript}">{CONTACT_SHOW}</a>.</p></noscript>
@@ -250,7 +276,7 @@ h2{{font-size:36px;color:#0d4650}}
   </div>
 </section>
 
-<section class="band contact">
+<section class="band contact reveal">
   <p class="msg">For directions or any questions, please contact</p>
   <h3 style="font-size:26px;margin-top:8px">{CONTACT_NAME}</h3>
   <p class="num">{CONTACT_SHOW}</p>
@@ -315,6 +341,17 @@ f.addEventListener('submit',function(ev){{
    .catch(function(){{hint.innerHTML='Could not send just now. ';var a=document.createElement('a');a.href=waUrl;a.target='_blank';a.rel='noopener';a.textContent='Send it on WhatsApp instead';hint.appendChild(a);}})
    .then(function(){{btn.disabled=false;btn.textContent='Send RSVP';}});
 }});
+}})();
+</script>
+<script>
+(function(){{
+var d=document.documentElement;if(d.className.indexOf(' rv')<0||!window.IntersectionObserver)return;
+var els=document.querySelectorAll('.reveal');
+function show(el){{if(el&&el.classList)el.classList.add('in');}}
+var io=new IntersectionObserver(function(es){{window.__rv=true;for(var i=0;i<es.length;i++){{if(es[i].isIntersecting){{show(es[i].target);io.unobserve(es[i].target);}}}}}},{{rootMargin:'0px 0px -8% 0px',threshold:0.06}});
+for(var i=0;i<els.length;i++)io.observe(els[i]);
+function hash(){{var t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.closest)show(t.closest('.reveal'));}}
+hash();window.addEventListener('hashchange',hash);
 }})();
 </script>
 <script>
